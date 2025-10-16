@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VITON HYDRAULICS - India</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="images/logo1.jpeg" alt="VITON Hydraulics Logo" class="logo">
+    <h1>VITON HYDRAULICS</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+	  
+      
+    </ul>
+  </nav>
+</header>
+
+<!-- Pump Details Section -->
+<section class="pump-details">
+  <h2 id="pump-name"></h2>
+  <p class="pump-description" id="pump-description"></p>
+</section>
+
+<!-- Features Section -->
+<section class="pump-features">
+  <h3>Features:</h3>
+  <ul id="pump-features"></ul>
+</section>
+
+<!-- Gallery Section -->
+<section class="pump-gallery-section">
+  <h3>Gallery:</h3>
+  <div class="pump-gallery" id="pump-gallery"></div>
+</section>
+
+<!-- Rating Section -->
+<section class="pump-rating-section">
+  <p class="rating" id="pump-rating"></p>
+</section>
+
+
+<footer>
+  <p>© 2025 VITON Hydraulics | All Rights Reserved</p>
+</footer>
+
+<script>
+  // Pump data
+  const pumps = {
+    gear: {
+      name: "Hydraulic Power Pack",
+      desc: "High-pressure gear mechanism for consistent oil flow in industrial machines. Converts electrical or mechanical energy into pressurized hydraulic fluid using a pump.Hydraulic accumulators and reservoirs store energy for instant, smooth operation",
+      features: [
+	    "Ton capacity - 350",
+		"Tank capacity- 1000ltr",
+		"HP- 1 to 25hp",
+		"Station - 6",
+        "High efficiency and reliability",
+        "Durable metal construction",
+        "Low maintenance",
+        "Suitable for heavy industrial use"
+      ],
+      images: ["images/power_pack/pp1.jpeg","images/power_pack/pp2.jpeg","images/power_pack/pp10.jpeg", "images/power_pack/pp9.jpeg", "images/power_pack/pp11.jpeg", "images/ppb1.jpeg", "images/power_pack/pp7.jpeg", "images/power_pack/pp8.jpeg", "images/power_pack/pp4.jpeg"],
+      rating: 4.7
+    },
+    vane: {
+      name: "Hydraulic Cylinder",
+      desc: "A hydraulic cylinder is a linear actuator that converts hydraulic energy into mechanical force and motion. Used in cranes, loaders, dump trucks, and elevators to raise heavy objects smoothly. Provides linear force for machines like presses, punches, or mechanical arms. ",
+      features: [
+        "Energy efficient",
+		"Stroke 5mm- 6500mm",
+		"Boar size- 40mm- 350mm",
+		"Ton capacity upto- 200ton",
+		"Working pressure - 370bar",
+		"Low noise operation",
+		"Adjustable displacement"
+      ],
+      images: ["images/cylinder/c17.mp4","images/cylinder/c6.jpeg", "images/cylinder/c3.jpeg", "images/cylinder/c4.jpeg", "images/cylinder/c5.jpeg"
+	  , "images/cylinder/c2.jpeg", "images/cylinder/c8.jpeg", "images/cylinder/c9.jpeg","images/cylinder/c1.jpeg", "images/cylinder/c12.jpeg"],
+      rating: 4.5
+    },
+    piston: {
+      name: "SPM Machine",
+      desc: "SPM machines are designed to perform specific industrial tasks repeatedly, with higher efficiency and precision than general-purpose machines. Typical functions include : Designed for one or a few operations only, like punching, stamping, pressing, or assembling. Ensures consistency and minimal human error in repetitive tasks. Can cut, bend, drill, press, or assemble parts depending on the machine’s design. Unlike general-purpose machines, SPMs are optimized for speed, reducing cycle time. Often part of an automated line, sometimes with robotic feeders, sensors, and conveyors."
+	  ,
+      features: [
+        "High pressure capability",
+        "Durable and reliable",
+        "Low vibration and noise",
+        "Heavy-duty performance"
+      ],
+      images: ["images/spm/spm2.jpeg", "images/spm/spm1.jpeg"],
+      rating: 4.9
+    }
+    // Add more pumps here
+  };
+
+  // Get pump key from URL
+  const params = new URLSearchParams(window.location.search);
+  const pumpKey = params.get("pump") || "gear"; // default
+  const pump = pumps[pumpKey];
+
+  // Fill in page content
+  document.getElementById("pump-name").innerText = pump.name;
+  document.getElementById("pump-description").innerText = pump.desc;
+  document.getElementById("pump-rating").innerText = "⭐ " + pump.rating + " / 5";
+
+  const featuresList = document.getElementById("pump-features");
+  pump.features.forEach(f => {
+    const li = document.createElement("li");
+    li.textContent = f;
+    featuresList.appendChild(li);
+  });
+
+  const gallery = document.getElementById("pump-gallery");
+  // pump.images.forEach(src => {
+  //  const img = document.createElement("img");
+  //  img.src = src;
+   // gallery.appendChild(img);
+  //}); -->
+  pump.images.forEach(media => {
+  let element;
+  if (media.endsWith(".mp4")) {
+    element = document.createElement("video");
+    element.src = media;
+    element.controls = true; // show play/pause
+    element.autoplay = false;
+    element.loop = false;
+    element.muted = false;
+    element.style.width = "100%";
+    element.style.borderRadius = "10px";
+  } else {
+    element = document.createElement("img");
+    element.src = media;
+    element.alt = pump.name;
+  }
+  element.classList.add("gallery-item");
+  gallery.appendChild(element);
+});
+
+</script>
+
+</body>
+</html>
